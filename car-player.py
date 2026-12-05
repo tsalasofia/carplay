@@ -1,14 +1,7 @@
 """
+replace the fake clock in
+CarPlayer.on_clock 
 
-Run:    pip install PySide6
-        python car_player.py              (windowed, 1280x720)
-        python car_player.py --fullscreen (for the car screen)
-
-Keys:   Space = play/pause, Left/Right = previous/next, F11 = fullscreen, Q = quit
-
-The UI talks only to the Player methods (go / toggle / next / prev).
-To connect real Bluetooth audio later, replace the fake clock in
-CarPlayer.on_clock and the TRACKS list with data from BlueZ / MPRIS.
 """
 import sys
 from PySide6.QtCore import Qt, QTimer, QPointF
@@ -28,13 +21,13 @@ MUTED = "#8d8d8d"
 
 # ---------- placeholder songs (title, artist, seconds) ----------
 TRACKS = [
-    {"title": "Night Drive", "artist": "Neon Coast", "dur": 214},
-    {"title": "Open Road", "artist": "Halden Ray", "dur": 187},
-    {"title": "Midnight Highway", "artist": "The Low Beams", "dur": 243},
-    {"title": "Tailwind", "artist": "Mira Kole", "dur": 201},
-    {"title": "Green Light", "artist": "Static Bloom", "dur": 176},
-    {"title": "Overpass", "artist": "Juno & Vale", "dur": 228},
-    {"title": "Last Exit", "artist": "Halden Ray", "dur": 259},
+    {"title": "song 1", "artist": "unnamed", "dur": 214},
+    {"title": "song 2", "artist": "unnamed", "dur": 187},
+    {"title": "song 3", "artist": "unnamed", "dur": 243},
+    {"title": "song 4", "artist": "unnamed", "dur": 201},
+    {"title": "song 5", "artist": "unnamed", "dur": 176},
+    {"title": "song 6", "artist": "unnamed", "dur": 228},
+    {"title": "song 7", "artist": "unnamed", "dur": 259},
 ]
 
 STYLE = f"""
@@ -66,7 +59,6 @@ def fmt(s):
 
 
 class CD(QWidget):
-    """Big spinning CD."""
 
     def __init__(self):
         super().__init__()
@@ -79,7 +71,7 @@ class CD(QWidget):
 
     def step(self):
         if self.spinning:
-            self.angle = (self.angle + 1.0) % 360  # degrees per frame = spin speed
+            self.angle = (self.angle + 1.0) % 360  # degrees pf = spin speed
             self.update()
 
     def paintEvent(self, _):
@@ -105,7 +97,7 @@ class CD(QWidget):
         p.setPen(QPen(QColor("#111"), 4))
         p.drawEllipse(QPointF(0, 0), r, r)
 
-        # inner grooves, hub and hole
+        # grooves hub and hole
         p.setBrush(Qt.NoBrush)
         p.setPen(QPen(QColor(0, 0, 0, 90), 1.5))
         p.drawEllipse(QPointF(0, 0), r * 0.62, r * 0.62)
@@ -119,7 +111,7 @@ class CD(QWidget):
 
 
 class IconButton(QPushButton):
-    """Round button that draws prev / next / play / pause itself."""
+    """prev / next / play / pause"""
 
     ICONS = {
         "prev": [[(6, 5), (8.5, 5), (8.5, 19), (6, 19)], [(20, 5), (20, 19), (9.5, 12)]],
@@ -258,7 +250,7 @@ class CarPlayer(QWidget):
         self.clock.start(250)
         self.refresh()
 
-    # ---- player actions (hook these up to Bluetooth / MPRIS later) ----
+    # ---- player actions ( to Bluetooth later) ----
     def go(self, n):
         self.i, self.elapsed, self.playing = n % len(TRACKS), 0.0, True
         self.refresh()
